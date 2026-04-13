@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Task {
+  id String @id
+  userId String
+  title String
+  description String
+  status TaskStatus @default(PENDING)
+  startTime DateTime
+  endTime DateTime
+  timeLeft Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
